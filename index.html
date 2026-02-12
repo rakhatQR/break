@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Break Циклін Басқару - 8 сынып</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            overflow: hidden; /* Prevent scrolling for slide effect */
+        }
+        .slide {
+            display: none;
+            height: 100vh;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.5s ease-in-out;
+            padding: 20px;
+        }
+        .active-slide {
+            display: flex;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .code-block {
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            font-family: 'Courier New', Courier, monospace;
+            overflow-x: auto;
+            border-left: 5px solid #3b82f6;
+        }
+        .keyword { color: #569cd6; }
+        .string { color: #ce9178; }
+        .number { color: #b5cea8; }
+        .comment { color: #6a9955; }
+        
+        .btn-nav {
+            transition: all 0.3s;
+        }
+        .btn-nav:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Dots -->
+    <div class="fixed top-5 left-0 right-0 flex justify-center space-x-2 z-50">
+        <span class="dot h-3 w-3 rounded-full bg-gray-400 cursor-pointer" onclick="goToSlide(0)"></span>
+        <span class="dot h-3 w-3 rounded-full bg-gray-400 cursor-pointer" onclick="goToSlide(1)"></span>
+        <span class="dot h-3 w-3 rounded-full bg-gray-400 cursor-pointer" onclick="goToSlide(2)"></span>
+        <span class="dot h-3 w-3 rounded-full bg-gray-400 cursor-pointer" onclick="goToSlide(3)"></span>
+        <span class="dot h-3 w-3 rounded-full bg-gray-400 cursor-pointer" onclick="goToSlide(4)"></span>
+    </div>
+
+    <!-- Slide 1: Title -->
+    <div class="slide active-slide" id="slide-0">
+        <div class="text-center bg-white p-10 rounded-3xl shadow-2xl max-w-4xl w-full border-t-8 border-blue-600">
+            <div class="mb-6">
+                <i class="fab fa-python text-8xl text-blue-500 animate-pulse"></i>
+            </div>
+            <h1 class="text-5xl font-bold text-gray-800 mb-4">Break Циклін Басқару</h1>
+            <h2 class="text-2xl text-blue-600 font-semibold mb-8">Python тілінде алгоритмдерді программалау</h2>
+            <div class="text-xl text-gray-600 bg-gray-100 p-4 rounded-lg inline-block">
+                <p>8-сынып | Информатика</p>
+            </div>
+            <div class="mt-12 text-gray-500 font-medium">
+                <p>Пән мұғалімі:</p>
+                <p class="text-2xl text-gray-800 font-bold">Еламанов Рахат</p>
+            </div>
+            <button onclick="nextSlide()" class="mt-10 bg-blue-600 text-white px-8 py-3 rounded-full font-bold hover:bg-blue-700 btn-nav shadow-lg">
+                Бастау <i class="fas fa-arrow-right ml-2"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Slide 2: Explanation (Түсіндіру) -->
+    <div class="slide" id="slide-1">
+        <div class="bg-white p-8 rounded-2xl shadow-xl max-w-5xl w-full h-auto max-h-[90vh] overflow-y-auto">
+            <h2 class="text-3xl font-bold text-blue-800 mb-6 border-b-2 border-blue-200 pb-2">
+                1. Түсіндіру: Break нұсқаулығы дегеніміз не?
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-6">
+                        <p class="text-lg text-gray-800">
+                            <strong>Break (үзілу)</strong> – белгілі бір қойылған шарт орындалуымен ағымдағы цикл жұмысын бірден тоқтатып, программа жұмысын циклден шығарып, әрі қарай жалғастыратын нұсқаулық.
+                        </p>
+                    </div>
+                    <p class="text-gray-600 mb-4">
+                        Күнделікті өмірден мысал: Сіз кітаптан бір сөйлемді іздеп отырсыз. Сөйлемді тапқан кезде (шарт орындалды), сіз әрі қарай оқуды тоқтатасыз (break).
+                    </p>
+                    <ul class="list-disc list-inside text-gray-700 space-y-2">
+                        <li><span class="font-bold text-blue-600">For</span> циклінде қолданылады.</li>
+                        <li><span class="font-bold text-blue-600">While</span> циклінде қолданылады.</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-gray-100 p-6 rounded-xl flex flex-col items-center justify-center border-2 border-dashed border-gray-300">
+                    <h3 class="font-bold text-gray-500 mb-4">Блок-схема логикасы</h3>
+                    <div class="flex flex-col items-center">
+                        <div class="border-2 border-blue-500 rounded px-4 py-2 bg-white">Цикл басы</div>
+                        <div class="h-6 w-0.5 bg-gray-400"></div>
+                        <div class="transform rotate-45 border-2 border-yellow-500 w-16 h-16 bg-white flex items-center justify-center text-xs text-center mb-2">Шарт<br>бар ма?</div>
+                        <div class="flex w-full justify-between px-10 -mt-8">
+                            <div class="text-xs text-green-600 font-bold ml-16">Иә (Break)</div>
+                        </div>
+                         <div class="h-6 w-0.5 bg-gray-400 ml-20 rotate-45 origin-top-left"></div>
+                        <div class="border-2 border-red-500 rounded px-4 py-2 bg-white mt-4 ml-24 shadow-lg">Цикл тоқтады</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-6">
+                <h3 class="text-xl font-semibold text-gray-700 mb-2">Синтаксис:</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="code-block">
+<pre>
+<span class="keyword">for</span> i <span class="keyword">in</span> range(1, 10):
+    <span class="keyword">if</span> i == 5:
+        <span class="keyword">break</span> <span class="comment"># Цикл тоқтайды</span>
+    print(i)
+</pre>
+                    </div>
+                    <div class="code-block">
+<pre>
+<span class="keyword">while</span> True:
+    command = input()
+    <span class="keyword">if</span> command == <span class="string">'exit'</span>:
+        <span class="keyword">break</span> <span class="comment"># Циклден шығу</span>
+</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 3: Example Analysis (Мысал талдау) -->
+    <div class="slide" id="slide-2">
+        <div class="bg-white p-8 rounded-2xl shadow-xl max-w-5xl w-full">
+            <h2 class="text-3xl font-bold text-blue-800 mb-6 border-b-2 border-blue-200 pb-2">
+                2. Мысал талдау (Қарапайым)
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold text-gray-700 mb-3">Тапсырма: "7 санын іздеу"</h3>
+                    <p class="text-gray-600 mb-4">
+                        1-ден 10-ға дейінгі сандарды экранға шығар. Егер 7 саны кездессе, "7 табылды!" деп хабарлап, жұмысты тоқтат.
+                    </p>
+                    <div class="bg-blue-50 p-4 rounded-lg border border-blue-200 mb-4">
+                        <h4 class="font-bold text-blue-700">Талдау:</h4>
+                        <ol class="list-decimal list-inside text-sm text-gray-700 space-y-1">
+                            <li>Цикл 1-ден бастап саналады.</li>
+                            <li>Әр қадамда санды тексереміз.</li>
+                            <li>Егер сан 7-ге тең болса (<code class="bg-gray-200 px-1 rounded">if i == 7</code>), <code class="bg-gray-200 px-1 rounded text-red-600 font-bold">break</code> орындаймыз.</li>
+                            <li>Цикл 7-ге жеткенде үзіледі, 8, 9, 10 сандары шықпайды.</li>
+                        </ol>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold text-gray-700 mb-3">Python коды:</h3>
+                    <div class="code-block text-sm">
+<pre>
+print(<span class="string">"Іздеу басталды..."</span>)
+
+<span class="keyword">for</span> i <span class="keyword">in</span> range(1, 11):
+    print(<span class="string">'Сан:'</span>, i)
+    <span class="keyword">if</span> i == 7:
+        print(<span class="string">'Тоқта! 7 саны табылды.'</span>)
+        <span class="keyword">break</span> 
+
+print(<span class="string">'Цикл аяқталды.'</span>)
+</pre>
+                    </div>
+                    <div class="mt-4 p-4 bg-black text-green-400 font-mono rounded-lg text-sm">
+                        <p class="text-gray-400"># Нәтиже:</p>
+                        <p>Сан: 1</p>
+                        <p>...</p>
+                        <p>Сан: 6</p>
+                        <p>Сан: 7</p>
+                        <p>Тоқта! 7 саны табылды.</p>
+                        <p class="text-gray-500">Цикл аяқталды.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 4: Practice Task 1 -->
+    <div class="slide" id="slide-3">
+        <div class="bg-white p-8 rounded-2xl shadow-xl max-w-5xl w-full">
+            <div class="flex justify-between items-center mb-6 border-b-2 border-blue-200 pb-2">
+                <h2 class="text-3xl font-bold text-blue-800">
+                    3. Практикалық тапсырма №1
+                </h2>
+                <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-bold">Интерактивті</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+                <!-- Task Description -->
+                <div>
+                    <div class="bg-gray-50 p-6 rounded-lg border border-gray-200 mb-4 shadow-sm">
+                        <h3 class="font-bold text-xl mb-4 text-gray-800"><i class="fas fa-search mr-2 text-blue-500"></i>Тапсырма: "А" әрпін іздеу</h3>
+                        <p class="text-gray-700 text-lg leading-relaxed">
+                            Кез келген сөз енгіз. Сол сөздің әріптерін экранға шығар. Егер <strong>"а"</strong> әрпі (немесе орысша "а") кездессе, <strong>"А әрпі табылды!"</strong> деп жазып, циклді бірден тоқтат.
+                        </p>
+                        <div class="mt-4 bg-blue-50 p-3 rounded text-blue-800 text-sm">
+                            <i class="fas fa-info-circle mr-1"></i> <strong>Көмек:</strong> Тіркестерді қарап шығу үшін <code>for</code> циклін және тексеру үшін <code>if</code> шартты операторын қолданыңыз.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Simulator -->
+                <div class="bg-gray-800 p-6 rounded-xl shadow-inner border border-gray-600">
+                    <h3 class="text-white font-bold mb-4"><i class="fas fa-terminal mr-2"></i>Нәтижені тексеру</h3>
+                    <p class="text-gray-400 text-xs mb-4">Кодыңыз дұрыс жұмыс істесе, төмендегідей нәтиже шығуы керек:</p>
+                    
+                    <div class="mb-4">
+                        <label class="block text-gray-300 text-sm font-bold mb-2">Сөз енгізіңіз:</label>
+                        <input type="text" id="task1-input" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" placeholder="Мысалы: Кітап, Қалам, Сәлем">
+                    </div>
+                    
+                    <button onclick="runTask1()" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded w-full transition duration-300">
+                        <i class="fas fa-play mr-2"></i> Іске қосу (Тексеру)
+                    </button>
+
+                    <div class="mt-6">
+                        <p class="text-gray-400 text-sm mb-1">Экран:</p>
+                        <div id="task1-output" class="bg-black h-32 rounded p-3 text-green-400 font-mono text-lg border border-gray-700 flex flex-col justify-start overflow-y-auto">
+                            // Нәтиже осында шығады
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 5: Practice Task 2 -->
+    <div class="slide" id="slide-4">
+        <div class="bg-white p-8 rounded-2xl shadow-xl max-w-5xl w-full">
+            <div class="flex justify-between items-center mb-6 border-b-2 border-blue-200 pb-2">
+                <h2 class="text-3xl font-bold text-blue-800">
+                    3. Практикалық тапсырма №2
+                </h2>
+                <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-bold">Интерактивті</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+                <!-- Task Description -->
+                <div>
+                    <div class="bg-gray-50 p-6 rounded-lg border border-gray-200 mb-4 shadow-sm">
+                        <h3 class="font-bold text-xl mb-4 text-gray-800"><i class="fas fa-exclamation-triangle mr-2 text-blue-500"></i>Тапсырма: Қате санға тоқтау</h3>
+                        <p class="text-gray-700 text-lg leading-relaxed">
+                            Бірнеше сан енгіз (бос орын арқылы). Сандарды кезекпен шығар. Егер <strong>теріс сан</strong> (0-ден кіші) кездессе, <strong>"Қате! Теріс сан"</strong> деп хабарлап, циклді тоқтат.
+                        </p>
+                        <div class="mt-4 bg-blue-50 p-3 rounded text-blue-800 text-sm">
+                            <i class="fas fa-info-circle mr-1"></i> <strong>Көмек:</strong> Тізім элементтерін аралау үшін циклді қолданыңыз. Теріс санды тексеру үшін <code>if x < 0:</code> шартын пайдаланыңыз.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Simulator -->
+                <div class="bg-gray-800 p-6 rounded-xl shadow-inner border border-gray-600">
+                    <h3 class="text-white font-bold mb-4"><i class="fas fa-terminal mr-2"></i>Нәтижені тексеру</h3>
+                    <p class="text-gray-400 text-xs mb-4">Кодыңыз дұрыс жұмыс істесе, төмендегідей нәтиже шығуы керек:</p>
+                    
+                    <div class="mb-4">
+                        <label class="block text-gray-300 text-sm font-bold mb-2">Сандарды енгізіңіз (бос орынмен):</label>
+                        <input type="text" id="task2-input" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" placeholder="Мысалы: 10 25 -5 40">
+                    </div>
+                    
+                    <button onclick="runTask2()" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded w-full transition duration-300">
+                        <i class="fas fa-play mr-2"></i> Іске қосу (Тексеру)
+                    </button>
+
+                    <div class="mt-6">
+                        <p class="text-gray-400 text-sm mb-1">Экран:</p>
+                        <div id="task2-output" class="bg-black h-32 rounded p-3 text-green-400 font-mono text-lg border border-gray-700 whitespace-pre-line overflow-y-auto">
+                            // Нәтиже осында шығады
+                        </div>
+                    </div>
+                </div>
+            </div>
+             <div class="mt-4 text-center">
+                <p class="text-gray-500 text-sm">Сабақ аяқталды! Назарларыңызға рақмет.</p>
+                <p class="text-blue-600 font-bold">Пән мұғалімі: Еламанов Рахат</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Buttons -->
+    <div class="fixed bottom-8 right-8 flex space-x-4">
+        <button onclick="prevSlide()" class="bg-white text-blue-600 w-12 h-12 rounded-full shadow-lg hover:bg-gray-100 flex items-center justify-center btn-nav text-xl font-bold border border-blue-200">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button onclick="nextSlide()" class="bg-blue-600 text-white w-12 h-12 rounded-full shadow-lg hover:bg-blue-700 flex items-center justify-center btn-nav text-xl font-bold">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot');
+
+        function updateSlides() {
+            slides.forEach((slide, index) => {
+                if (index === currentSlide) {
+                    slide.classList.add('active-slide');
+                    slide.style.animation = 'none';
+                    slide.offsetHeight; /* trigger reflow */
+                    slide.style.animation = 'fadeIn 0.5s ease-in-out';
+                } else {
+                    slide.classList.remove('active-slide');
+                }
+            });
+            
+            dots.forEach((dot, index) => {
+                if (index === currentSlide) {
+                    dot.classList.remove('bg-gray-400');
+                    dot.classList.add('bg-blue-600');
+                } else {
+                    dot.classList.add('bg-gray-400');
+                    dot.classList.remove('bg-blue-600');
+                }
+            });
+        }
+
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                updateSlides();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlides();
+            }
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateSlides();
+        }
+
+        // Initialize dots
+        updateSlides();
+
+        // Task 1 Logic: Find 'a'
+        function runTask1() {
+            const input = document.getElementById('task1-input').value;
+            const outputDiv = document.getElementById('task1-output');
+            
+            if (!input) {
+                outputDiv.innerHTML = "Сөз енгізіңіз!";
+                return;
+            }
+
+            let resultHTML = "";
+            let found = false;
+
+            for (let i = 0; i < input.length; i++) {
+                const char = input[i].toLowerCase();
+                if (char === 'a' || char === 'а') { // Check both latin and cyrillic 'a'
+                    resultHTML += `<span class="text-yellow-400">... '${input[i]}' табылды! <br> [BREAK] Цикл тоқтады.</span>`;
+                    found = true;
+                    break;
+                }
+                resultHTML += `> ${input[i]}<br>`;
+            }
+
+            if (!found) {
+                resultHTML += `<span class="text-gray-500">Цикл аяқталды. 'А' әрпі жоқ.</span>`;
+            }
+
+            outputDiv.innerHTML = resultHTML;
+        }
+
+        // Task 2 Logic: Stop at negative number
+        function runTask2() {
+            const input = document.getElementById('task2-input').value;
+            const outputDiv = document.getElementById('task2-output');
+
+            if (!input) {
+                outputDiv.innerHTML = "Сандарды енгізіңіз!";
+                return;
+            }
+
+            const numbers = input.trim().split(/\s+/);
+            let resultHTML = "";
+            let stopped = false;
+
+            for (let i = 0; i < numbers.length; i++) {
+                const num = parseInt(numbers[i]);
+                
+                if (isNaN(num)) {
+                    resultHTML += `> '${numbers[i]}' - сан емес, өткізілді.<br>`;
+                    continue;
+                }
+
+                if (num < 0) {
+                    resultHTML += `<span class="text-red-500 font-bold">> ${num} (Қате! Теріс сан)<br>[BREAK] Жұмыс тоқтатылды.</span>`;
+                    stopped = true;
+                    break;
+                }
+                
+                resultHTML += `> Сан: ${num}<br>`;
+            }
+
+            if (!stopped) {
+                resultHTML += `<span class="text-gray-500">Барлық сандар тексерілді.</span>`;
+            }
+
+            outputDiv.innerHTML = resultHTML;
+        }
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', function(event) {
+            if (event.key === "ArrowRight") {
+                nextSlide();
+            } else if (event.key === "ArrowLeft") {
+                prevSlide();
+            }
+        });
+    </script>
+</body>
+</html>
